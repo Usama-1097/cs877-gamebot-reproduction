@@ -1,0 +1,290 @@
+2026-11-26 18:34:37 | ==============================================================================
+2026-11-26 18:34:37 | Run started 2026-11-26 18:34:37 | log file headline_20261126_183437.log
+2026-11-26 18:34:37 | Command: reproduce.py --configs full,stack_only --splits random,grouped --seeds 0,1,2,3,4 --tag headline
+2026-11-26 18:34:37 | Python 3.11.9 | torch 2.15.0+cu132 | scikit-learn 1.9.1 | xgboost 3.2.0 | Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+2026-11-26 18:34:37 | Device: cuda (GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU) for CTGAN, EGBAD, ANN, XGBoost; Random Forest on CPU
+2026-11-26 18:34:37 | Data: https://ocslab.hksecurity.net/Datasets/game-bot-detection  ->  ~\Downloads\11) Game Bot Detection\1_1_Data Processing
+2026-11-26 18:34:37 | Hyperparameters: {"device": "cuda", "split": "stratified 80/20 train/test (paper Sec 3.2.4); 10% of all data carved from train for calibration", "preprocess": "log1p then StandardScaler fit on the training part (paper: StandardScaler only)", "egbad": {"latent_dim": 16, "hidden": [64, 32], "epochs": 40, "batch_size": 256, "lr": 0.001, "adv_weight": 0.1, "alpha": 0.9, "trained_on": "real training humans only"}, "ctgan": {"epochs": 100, "batch_size": 500, "target": "balance bots to humans in the training part", "postprocess": "each synthetic value snapped to the nearest value seen in that feature among the real training bots (restores the point masses of the 89 integer count features)", "ks_filter": "accept a 5,000-row batch if median per-feature KS statistic <= ks_max", "ks_max": 0.2, "fit_on": "training-part bots only (log1p space)"}, "rf": {"n_estimators": 100}, "xgb": {"n_estimators": 500, "learning_rate": 0.05, "max_depth": 6, "subsample": 0.8, "colsample_bytree": 0.8, "tree_method": "hist", "device": "cuda"}, "ann": {"hidden": [128, 64], "dropout": 0.5, "batchnorm": true, "activation": "ReLU", "optimizer": "Adam", "lr": 0.001, "loss": "cross-entropy", "epochs": 30, "batch_size": 512, "early_stopping": "10% validation, patience 5"}, "stack": {"meta": "LogisticRegression", "cv": 5, "stack_method": "predict_proba"}, "calibration": "Platt scaling on the held-out calibration part (paper: Platt / isotonic)", "gray_zone": [0.45, 0.65]}
+2026-11-26 18:34:37 | ==============================================================================
+2026-11-26 18:34:38 | Dataset: 49739 characters x 115 features | bots 6250 (12.6%) | accounts 27181
+2026-11-26 18:34:38 | --- config=full split=random seed=0
+2026-11-26 18:37:30 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.090-0.092
+2026-11-26 18:37:31 |     CTGAN: fit + sample took 172s
+2026-11-26 18:37:31 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.5%
+2026-11-26 18:37:31 |     EGBAD epoch   1/40  recon 0.6047  disc 1.3089
+2026-11-26 18:37:44 |     EGBAD epoch  21/40  recon 0.1378  disc 1.3924
+2026-11-26 18:37:56 |     EGBAD epoch  40/40  recon 0.1092  disc 1.4035
+2026-11-26 18:37:56 |     EGBAD: trained in 25s; anomaly score alone has test ROC-AUC 0.757
+2026-11-26 18:38:56 |     stack trained in 61s (ANN stopped after 15 epochs); meta weights RF/XGB/ANN = [12.78, -5.62, -0.09]
+2026-11-26 18:38:57 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:38:57 |     model                                                                     
+2026-11-26 18:38:57 |     rf             0.9576     0.9242  0.7216 0.8104    0.8933   0.9086  0.8372
+2026-11-26 18:38:57 |     xgb            0.9571     0.9119  0.7288 0.8101    0.8930   0.9124  0.8333
+2026-11-26 18:38:57 |     ann            0.9551     0.8995  0.7232 0.8018    0.8882   0.9041  0.8153
+2026-11-26 18:38:57 |     rf_ann_vote    0.9564     0.9032  0.7312 0.8081    0.8918   0.9093  0.8385
+2026-11-26 18:38:57 |     stack          0.9542     0.8885  0.7264 0.7993    0.8867   0.8994  0.8158
+2026-11-26 18:38:57 |     gray zone [0.45, 0.65]: review 0.9% | false-ban rate 0.93% | missed-bot rate 26.6% | run 259s
+2026-11-26 18:38:57 | --- config=stack_only split=random seed=0
+2026-11-26 18:38:57 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.5%
+2026-11-26 18:39:37 |     stack trained in 40s (ANN stopped after 25 epochs); meta weights RF/XGB/ANN = [4.3, 3.42, -0.47]
+2026-11-26 18:39:37 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:39:37 |     model                                                                     
+2026-11-26 18:39:37 |     rf             0.9585     0.9328  0.7216 0.8137    0.8952   0.9093  0.8411
+2026-11-26 18:39:37 |     xgb            0.9588     0.9118  0.7440 0.8194    0.8981   0.9142  0.8471
+2026-11-26 18:39:37 |     ann            0.9542     0.8752  0.7408 0.8024    0.8882   0.9110  0.8169
+2026-11-26 18:39:37 |     rf_ann_vote    0.9567     0.8941  0.7432 0.8117    0.8936   0.9115  0.8435
+2026-11-26 18:39:37 |     stack          0.9590     0.9160  0.7416 0.8196    0.8982   0.9124  0.8488
+2026-11-26 18:39:37 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 0.70% | missed-bot rate 25.4% | run 40s
+2026-11-26 18:39:37 | --- config=full split=grouped seed=0
+2026-11-26 18:42:06 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.097-0.100
+2026-11-26 18:42:06 |     CTGAN: fit + sample took 141s
+2026-11-26 18:42:06 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 18:42:07 |     EGBAD epoch   1/40  recon 0.6052  disc 1.3135
+2026-11-26 18:42:19 |     EGBAD epoch  21/40  recon 0.1359  disc 1.3775
+2026-11-26 18:42:31 |     EGBAD epoch  40/40  recon 0.1032  disc 1.3875
+2026-11-26 18:42:31 |     EGBAD: trained in 25s; anomaly score alone has test ROC-AUC 0.770
+2026-11-26 18:43:33 |     stack trained in 61s (ANN stopped after 20 epochs); meta weights RF/XGB/ANN = [12.61, -4.79, -1.28]
+2026-11-26 18:43:33 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:43:33 |     model                                                                     
+2026-11-26 18:43:33 |     rf             0.9557     0.9017  0.7264 0.8046    0.8898   0.9083  0.8351
+2026-11-26 18:43:33 |     xgb            0.9577     0.9044  0.7416 0.8149    0.8955   0.9165  0.8445
+2026-11-26 18:43:33 |     ann            0.9535     0.8847  0.7240 0.7963    0.8850   0.9096  0.8163
+2026-11-26 18:43:33 |     rf_ann_vote    0.9551     0.8902  0.7328 0.8039    0.8892   0.9101  0.8364
+2026-11-26 18:43:33 |     stack          0.9528     0.8750  0.7280 0.7948    0.8840   0.8995  0.7885
+2026-11-26 18:43:33 |     gray zone [0.45, 0.65]: review 1.0% | false-ban rate 1.14% | missed-bot rate 26.1% | run 236s
+2026-11-26 18:43:33 | --- config=stack_only split=grouped seed=0
+2026-11-26 18:43:41 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 18:44:22 |     stack trained in 41s (ANN stopped after 30 epochs); meta weights RF/XGB/ANN = [2.99, 0.73, 2.93]
+2026-11-26 18:44:23 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:44:23 |     model                                                                     
+2026-11-26 18:44:23 |     rf             0.9565     0.9147  0.7208 0.8063    0.8909   0.9082  0.8379
+2026-11-26 18:44:23 |     xgb            0.9578     0.9077  0.7392 0.8148    0.8955   0.9196  0.8497
+2026-11-26 18:44:23 |     ann            0.9531     0.8711  0.7352 0.7974    0.8854   0.9131  0.8155
+2026-11-26 18:44:23 |     rf_ann_vote    0.9543     0.8811  0.7352 0.8016    0.8879   0.9119  0.8418
+2026-11-26 18:44:23 |     stack          0.9547     0.8838  0.7360 0.8031    0.8888   0.9131  0.8444
+2026-11-26 18:44:23 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 1.23% | missed-bot rate 25.8% | run 49s
+2026-11-26 18:44:23 | --- config=full split=random seed=1
+2026-11-26 18:46:56 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.088-0.092
+2026-11-26 18:46:56 |     CTGAN: fit + sample took 153s
+2026-11-26 18:46:56 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.5%
+2026-11-26 18:46:57 |     EGBAD epoch   1/40  recon 0.6110  disc 1.2694
+2026-11-26 18:47:14 |     EGBAD epoch  21/40  recon 0.1392  disc 1.3783
+2026-11-26 18:47:30 |     EGBAD epoch  40/40  recon 0.1069  disc 1.3863
+2026-11-26 18:47:30 |     EGBAD: trained in 34s; anomaly score alone has test ROC-AUC 0.745
+2026-11-26 18:48:41 |     stack trained in 71s (ANN stopped after 24 epochs); meta weights RF/XGB/ANN = [10.31, -4.74, 1.63]
+2026-11-26 18:48:42 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:48:42 |     model                                                                     
+2026-11-26 18:48:42 |     rf             0.9539     0.9048  0.7072 0.7939    0.8840   0.9044  0.8188
+2026-11-26 18:48:42 |     xgb            0.9553     0.9095  0.7152 0.8007    0.8878   0.9082  0.8252
+2026-11-26 18:48:42 |     ann            0.9530     0.8966  0.7072 0.7907    0.8821   0.8967  0.7982
+2026-11-26 18:48:42 |     rf_ann_vote    0.9540     0.8960  0.7168 0.7964    0.8852   0.9048  0.8212
+2026-11-26 18:48:42 |     stack          0.9526     0.8898  0.7104 0.7900    0.8816   0.8959  0.7786
+2026-11-26 18:48:42 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 1.05% | missed-bot rate 28.2% | run 259s
+2026-11-26 18:48:42 | --- config=stack_only split=random seed=1
+2026-11-26 18:48:42 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.5%
+2026-11-26 18:49:39 |     stack trained in 57s (ANN stopped after 30 epochs); meta weights RF/XGB/ANN = [3.21, 4.1, -0.13]
+2026-11-26 18:49:40 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:49:40 |     model                                                                     
+2026-11-26 18:49:40 |     rf             0.9552     0.9214  0.7032 0.7976    0.8862   0.9089  0.8279
+2026-11-26 18:49:40 |     xgb            0.9558     0.9124  0.7168 0.8029    0.8890   0.9084  0.8308
+2026-11-26 18:49:40 |     ann            0.9531     0.8834  0.7216 0.7944    0.8839   0.9015  0.8053
+2026-11-26 18:49:40 |     rf_ann_vote    0.9541     0.8922  0.7216 0.7979    0.8860   0.9102  0.8327
+2026-11-26 18:49:40 |     stack          0.9556     0.9089  0.7184 0.8025    0.8887   0.9123  0.8360
+2026-11-26 18:49:40 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 0.79% | missed-bot rate 27.8% | run 58s
+2026-11-26 18:49:40 | --- config=full split=grouped seed=1
+2026-11-26 18:53:16 |     CTGAN: 26068 rows kept from 6 batches (6 accepted); median KS per batch 0.094-0.099
+2026-11-26 18:53:17 |     CTGAN: fit + sample took 194s
+2026-11-26 18:53:17 |   sizes: fit 60886 (30443 bots, 26068 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 18:53:17 |     EGBAD epoch   1/40  recon 0.6145  disc 1.2586
+2026-11-26 18:53:30 |     EGBAD epoch  21/40  recon 0.1343  disc 1.3681
+2026-11-26 18:53:42 |     EGBAD epoch  40/40  recon 0.1066  disc 1.3743
+2026-11-26 18:53:42 |     EGBAD: trained in 25s; anomaly score alone has test ROC-AUC 0.761
+2026-11-26 18:54:44 |     stack trained in 62s (ANN stopped after 18 epochs); meta weights RF/XGB/ANN = [12.13, -4.93, -0.61]
+2026-11-26 18:54:44 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:54:44 |     model                                                                     
+2026-11-26 18:54:44 |     rf             0.9567     0.9297  0.7088 0.8044    0.8900   0.9109  0.8335
+2026-11-26 18:54:44 |     xgb            0.9565     0.9164  0.7192 0.8059    0.8907   0.9111  0.8377
+2026-11-26 18:54:44 |     ann            0.9542     0.9002  0.7144 0.7966    0.8854   0.9089  0.8148
+2026-11-26 18:54:44 |     rf_ann_vote    0.9559     0.9051  0.7248 0.8050    0.8900   0.9135  0.8374
+2026-11-26 18:54:44 |     stack          0.9536     0.8948  0.7144 0.7945    0.8842   0.8992  0.7961
+2026-11-26 18:54:44 |     gray zone [0.45, 0.65]: review 1.1% | false-ban rate 0.86% | missed-bot rate 27.9% | run 304s
+2026-11-26 18:54:44 | --- config=stack_only split=grouped seed=1
+2026-11-26 18:54:53 |   sizes: fit 34818 (4375 bots, 0 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 18:55:35 |     stack trained in 43s (ANN stopped after 26 epochs); meta weights RF/XGB/ANN = [2.16, 1.11, 3.36]
+2026-11-26 18:55:36 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:55:36 |     model                                                                     
+2026-11-26 18:55:36 |     rf             0.9574     0.9357  0.7096 0.8071    0.8916   0.9128  0.8361
+2026-11-26 18:55:36 |     xgb            0.9589     0.9260  0.7312 0.8172    0.8970   0.9139  0.8424
+2026-11-26 18:55:36 |     ann            0.9548     0.8929  0.7272 0.8016    0.8880   0.9098  0.8169
+2026-11-26 18:55:36 |     rf_ann_vote    0.9560     0.9044  0.7264 0.8057    0.8904   0.9135  0.8410
+2026-11-26 18:55:36 |     stack          0.9558     0.9050  0.7240 0.8044    0.8898   0.9140  0.8425
+2026-11-26 18:55:36 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 0.86% | missed-bot rate 26.9% | run 52s
+2026-11-26 18:55:36 | --- config=full split=random seed=2
+2026-11-26 18:58:00 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.072-0.077
+2026-11-26 18:58:01 |     CTGAN: fit + sample took 145s
+2026-11-26 18:58:01 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 58.7%
+2026-11-26 18:58:02 |     EGBAD epoch   1/40  recon 0.5967  disc 1.2805
+2026-11-26 18:58:14 |     EGBAD epoch  21/40  recon 0.1462  disc 1.3781
+2026-11-26 18:58:25 |     EGBAD epoch  40/40  recon 0.1125  disc 1.3782
+2026-11-26 18:58:25 |     EGBAD: trained in 24s; anomaly score alone has test ROC-AUC 0.768
+2026-11-26 18:59:22 |     stack trained in 57s (ANN stopped after 30 epochs); meta weights RF/XGB/ANN = [12.24, -3.02, -2.26]
+2026-11-26 18:59:23 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 18:59:23 |     model                                                                     
+2026-11-26 18:59:23 |     rf             0.9590     0.9177  0.7400 0.8193    0.8981   0.9243  0.8521
+2026-11-26 18:59:23 |     xgb            0.9597     0.9158  0.7480 0.8234    0.9003   0.9231  0.8514
+2026-11-26 18:59:23 |     ann            0.9577     0.8967  0.7496 0.8166    0.8963   0.9240  0.8401
+2026-11-26 18:59:23 |     rf_ann_vote    0.9578     0.8983  0.7488 0.8168    0.8964   0.9268  0.8578
+2026-11-26 18:59:23 |     stack          0.9550     0.8841  0.7384 0.8047    0.8896   0.9172  0.8273
+2026-11-26 18:59:23 |     gray zone [0.45, 0.65]: review 0.9% | false-ban rate 0.99% | missed-bot rate 25.9% | run 227s
+2026-11-26 18:59:23 | --- config=stack_only split=random seed=2
+2026-11-26 18:59:23 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 58.7%
+2026-11-26 19:00:03 |     stack trained in 40s (ANN stopped after 27 epochs); meta weights RF/XGB/ANN = [4.54, 3.11, -0.4]
+2026-11-26 19:00:04 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:00:04 |     model                                                                     
+2026-11-26 19:00:04 |     rf             0.9594     0.9247  0.7368 0.8201    0.8986   0.9252  0.8566
+2026-11-26 19:00:04 |     xgb            0.9603     0.9228  0.7464 0.8253    0.9014   0.9249  0.8582
+2026-11-26 19:00:04 |     ann            0.9568     0.8861  0.7528 0.8140    0.8948   0.9212  0.8356
+2026-11-26 19:00:04 |     rf_ann_vote    0.9576     0.8935  0.7520 0.8167    0.8963   0.9271  0.8613
+2026-11-26 19:00:04 |     stack          0.9604     0.9238  0.7464 0.8257    0.9017   0.9270  0.8638
+2026-11-26 19:00:04 |     gray zone [0.45, 0.65]: review 0.4% | false-ban rate 0.70% | missed-bot rate 25.2% | run 41s
+2026-11-26 19:00:04 | --- config=full split=grouped seed=2
+2026-11-26 19:02:28 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.088-0.094
+2026-11-26 19:02:29 |     CTGAN: fit + sample took 137s
+2026-11-26 19:02:29 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:02:30 |     EGBAD epoch   1/40  recon 0.5953  disc 1.2706
+2026-11-26 19:02:47 |     EGBAD epoch  21/40  recon 0.1377  disc 1.3837
+2026-11-26 19:03:03 |     EGBAD epoch  40/40  recon 0.1146  disc 1.4241
+2026-11-26 19:03:03 |     EGBAD: trained in 35s; anomaly score alone has test ROC-AUC 0.756
+2026-11-26 19:04:18 |     stack trained in 75s (ANN stopped after 24 epochs); meta weights RF/XGB/ANN = [10.98, -4.78, 0.32]
+2026-11-26 19:04:19 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:04:19 |     model                                                                     
+2026-11-26 19:04:19 |     rf             0.9548     0.9132  0.7072 0.7971    0.8858   0.9038  0.8285
+2026-11-26 19:04:19 |     xgb            0.9561     0.9013  0.7304 0.8069    0.8911   0.9135  0.8355
+2026-11-26 19:04:19 |     ann            0.9529     0.8870  0.7160 0.7924    0.8829   0.9146  0.8192
+2026-11-26 19:04:19 |     rf_ann_vote    0.9532     0.8881  0.7176 0.7938    0.8837   0.9091  0.8320
+2026-11-26 19:04:19 |     stack          0.9521     0.8808  0.7152 0.7894    0.8812   0.8973  0.7913
+2026-11-26 19:04:19 |     gray zone [0.45, 0.65]: review 1.0% | false-ban rate 0.94% | missed-bot rate 27.8% | run 255s
+2026-11-26 19:04:19 | --- config=stack_only split=grouped seed=2
+2026-11-26 19:04:29 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:05:20 |     stack trained in 51s (ANN stopped after 27 epochs); meta weights RF/XGB/ANN = [1.86, 1.23, 3.5]
+2026-11-26 19:05:20 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:05:20 |     model                                                                     
+2026-11-26 19:05:20 |     rf             0.9559     0.9246  0.7064 0.8009    0.8880   0.9054  0.8341
+2026-11-26 19:05:20 |     xgb            0.9565     0.9106  0.7248 0.8071    0.8913   0.9137  0.8402
+2026-11-26 19:05:20 |     ann            0.9536     0.8774  0.7328 0.7986    0.8862   0.9120  0.8135
+2026-11-26 19:05:20 |     rf_ann_vote    0.9548     0.8922  0.7280 0.8018    0.8881   0.9104  0.8383
+2026-11-26 19:05:20 |     stack          0.9553     0.8958  0.7288 0.8037    0.8892   0.9141  0.8393
+2026-11-26 19:05:20 |     gray zone [0.45, 0.65]: review 0.6% | false-ban rate 0.99% | missed-bot rate 26.6% | run 61s
+2026-11-26 19:05:20 | --- config=full split=random seed=3
+2026-11-26 19:08:32 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.080-0.085
+2026-11-26 19:08:33 |     CTGAN: fit + sample took 192s
+2026-11-26 19:08:33 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 60.1%
+2026-11-26 19:08:34 |     EGBAD epoch   1/40  recon 0.6153  disc 1.2846
+2026-11-26 19:08:51 |     EGBAD epoch  21/40  recon 0.1461  disc 1.3956
+2026-11-26 19:09:07 |     EGBAD epoch  40/40  recon 0.1084  disc 1.3540
+2026-11-26 19:09:08 |     EGBAD: trained in 35s; anomaly score alone has test ROC-AUC 0.755
+2026-11-26 19:10:26 |     stack trained in 79s (ANN stopped after 20 epochs); meta weights RF/XGB/ANN = [12.05, -0.79, -4.29]
+2026-11-26 19:10:27 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:10:27 |     model                                                                     
+2026-11-26 19:10:27 |     rf             0.9535     0.9011  0.7072 0.7925    0.8831   0.9100  0.8166
+2026-11-26 19:10:27 |     xgb            0.9534     0.9010  0.7064 0.7919    0.8828   0.9132  0.8322
+2026-11-26 19:10:27 |     ann            0.9510     0.8834  0.7032 0.7831    0.8777   0.9038  0.8021
+2026-11-26 19:10:27 |     rf_ann_vote    0.9522     0.8878  0.7088 0.7883    0.8806   0.9115  0.8241
+2026-11-26 19:10:27 |     stack          0.9506     0.8754  0.7080 0.7828    0.8775   0.9041  0.7946
+2026-11-26 19:10:27 |     gray zone [0.45, 0.65]: review 1.0% | false-ban rate 1.06% | missed-bot rate 28.2% | run 306s
+2026-11-26 19:10:27 | --- config=stack_only split=random seed=3
+2026-11-26 19:10:27 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 60.1%
+2026-11-26 19:11:14 |     stack trained in 46s (ANN stopped after 20 epochs); meta weights RF/XGB/ANN = [4.3, 3.36, -0.39]
+2026-11-26 19:11:14 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:11:14 |     model                                                                     
+2026-11-26 19:11:14 |     rf             0.9542     0.9170  0.6984 0.7929    0.8836   0.9069  0.8244
+2026-11-26 19:11:14 |     xgb            0.9551     0.9110  0.7120 0.7993    0.8870   0.9110  0.8339
+2026-11-26 19:11:14 |     ann            0.9508     0.8698  0.7160 0.7854    0.8788   0.9051  0.7896
+2026-11-26 19:11:14 |     rf_ann_vote    0.9528     0.8854  0.7168 0.7922    0.8828   0.9098  0.8264
+2026-11-26 19:11:14 |     stack          0.9548     0.9098  0.7104 0.7978    0.8862   0.9107  0.8342
+2026-11-26 19:11:14 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 0.78% | missed-bot rate 28.7% | run 47s
+2026-11-26 19:11:14 | --- config=full split=grouped seed=3
+2026-11-26 19:13:52 |     CTGAN: 26068 rows kept from 6 batches (6 accepted); median KS per batch 0.092-0.101
+2026-11-26 19:13:53 |     CTGAN: fit + sample took 151s
+2026-11-26 19:13:53 |   sizes: fit 60886 (30443 bots, 26068 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:13:54 |     EGBAD epoch   1/40  recon 0.6164  disc 1.2764
+2026-11-26 19:14:07 |     EGBAD epoch  21/40  recon 0.1549  disc 1.4001
+2026-11-26 19:14:24 |     EGBAD epoch  40/40  recon 0.1156  disc 1.3642
+2026-11-26 19:14:24 |     EGBAD: trained in 31s; anomaly score alone has test ROC-AUC 0.746
+2026-11-26 19:15:26 |     stack trained in 62s (ANN stopped after 22 epochs); meta weights RF/XGB/ANN = [13.37, -6.03, -0.67]
+2026-11-26 19:15:26 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:15:26 |     model                                                                     
+2026-11-26 19:15:26 |     rf             0.9531     0.8935  0.7112 0.7920    0.8828   0.9004  0.8170
+2026-11-26 19:15:26 |     xgb            0.9554     0.9014  0.7240 0.8030    0.8889   0.8995  0.8172
+2026-11-26 19:15:26 |     ann            0.9524     0.8768  0.7232 0.7926    0.8829   0.9000  0.8004
+2026-11-26 19:15:26 |     rf_ann_vote    0.9530     0.8804  0.7240 0.7946    0.8840   0.9025  0.8207
+2026-11-26 19:15:26 |     stack          0.9500     0.8631  0.7160 0.7827    0.8772   0.8902  0.7788
+2026-11-26 19:15:26 |     gray zone [0.45, 0.65]: review 0.8% | false-ban rate 1.28% | missed-bot rate 27.7% | run 252s
+2026-11-26 19:15:26 | --- config=stack_only split=grouped seed=3
+2026-11-26 19:15:35 |   sizes: fit 34818 (4375 bots, 0 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:16:19 |     stack trained in 44s (ANN stopped after 30 epochs); meta weights RF/XGB/ANN = [2.11, 1.0, 3.49]
+2026-11-26 19:16:20 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:16:20 |     model                                                                     
+2026-11-26 19:16:20 |     rf             0.9551     0.9068  0.7160 0.8002    0.8874   0.8962  0.8133
+2026-11-26 19:16:20 |     xgb            0.9554     0.9014  0.7240 0.8030    0.8889   0.9042  0.8249
+2026-11-26 19:16:20 |     ann            0.9526     0.8678  0.7352 0.7960    0.8846   0.9048  0.8036
+2026-11-26 19:16:20 |     rf_ann_vote    0.9533     0.8785  0.7288 0.7967    0.8851   0.9025  0.8226
+2026-11-26 19:16:20 |     stack          0.9534     0.8816  0.7264 0.7965    0.8851   0.9050  0.8252
+2026-11-26 19:16:20 |     gray zone [0.45, 0.65]: review 0.4% | false-ban rate 1.18% | missed-bot rate 27.0% | run 53s
+2026-11-26 19:16:20 | --- config=full split=random seed=4
+2026-11-26 19:18:56 |     CTGAN: 26067 rows kept from 6 batches (6 accepted); median KS per batch 0.100-0.108
+2026-11-26 19:18:57 |     CTGAN: fit + sample took 156s
+2026-11-26 19:18:57 |   sizes: fit 60884 (30442 bots, 26067 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.7%
+2026-11-26 19:18:58 |     EGBAD epoch   1/40  recon 0.6209  disc 1.2862
+2026-11-26 19:19:11 |     EGBAD epoch  21/40  recon 0.1357  disc 1.3778
+2026-11-26 19:19:25 |     EGBAD epoch  40/40  recon 0.1051  disc 1.3825
+2026-11-26 19:19:25 |     EGBAD: trained in 28s; anomaly score alone has test ROC-AUC 0.768
+2026-11-26 19:20:23 |     stack trained in 59s (ANN stopped after 11 epochs); meta weights RF/XGB/ANN = [12.0, -2.63, -2.43]
+2026-11-26 19:20:24 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:20:24 |     model                                                                     
+2026-11-26 19:20:24 |     rf             0.9563     0.9179  0.7160 0.8045    0.8899   0.9065  0.8264
+2026-11-26 19:20:24 |     xgb            0.9561     0.9085  0.7232 0.8053    0.8903   0.9090  0.8301
+2026-11-26 19:20:24 |     ann            0.9529     0.8909  0.7120 0.7915    0.8824   0.9062  0.8066
+2026-11-26 19:20:24 |     rf_ann_vote    0.9544     0.8964  0.7200 0.7986    0.8864   0.9097  0.8319
+2026-11-26 19:20:24 |     stack          0.9549     0.9017  0.7192 0.8002    0.8874   0.9011  0.8178
+2026-11-26 19:20:24 |     gray zone [0.45, 0.65]: review 0.7% | false-ban rate 0.78% | missed-bot rate 27.5% | run 244s
+2026-11-26 19:20:24 | --- config=stack_only split=random seed=4
+2026-11-26 19:20:24 |   sizes: fit 34817 (4375 bots, 0 synthetic) | cal 4974 | test 9948 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 59.7%
+2026-11-26 19:21:12 |     stack trained in 48s (ANN stopped after 24 epochs); meta weights RF/XGB/ANN = [4.49, 3.0, -0.2]
+2026-11-26 19:21:12 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:21:12 |     model                                                                     
+2026-11-26 19:21:12 |     rf             0.9562     0.9257  0.7080 0.8024    0.8889   0.9091  0.8326
+2026-11-26 19:21:12 |     xgb            0.9584     0.9205  0.7320 0.8155    0.8960   0.9080  0.8375
+2026-11-26 19:21:12 |     ann            0.9535     0.8758  0.7336 0.7984    0.8861   0.9088  0.8114
+2026-11-26 19:21:12 |     rf_ann_vote    0.9546     0.8896  0.7288 0.8012    0.8878   0.9137  0.8383
+2026-11-26 19:21:12 |     stack          0.9571     0.9152  0.7256 0.8095    0.8926   0.9123  0.8406
+2026-11-26 19:21:12 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 0.76% | missed-bot rate 27.0% | run 48s
+2026-11-26 19:21:12 | --- config=full split=grouped seed=4
+2026-11-26 19:24:23 |     CTGAN: 26068 rows kept from 6 batches (6 accepted); median KS per batch 0.082-0.086
+2026-11-26 19:24:23 |     CTGAN: fit + sample took 182s
+2026-11-26 19:24:23 |   sizes: fit 60886 (30443 bots, 26068 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:24:24 |     EGBAD epoch   1/40  recon 0.6189  disc 1.2949
+2026-11-26 19:24:37 |     EGBAD epoch  21/40  recon 0.1365  disc 1.3716
+2026-11-26 19:24:50 |     EGBAD epoch  40/40  recon 0.1106  disc 1.4041
+2026-11-26 19:24:50 |     EGBAD: trained in 27s; anomaly score alone has test ROC-AUC 0.745
+2026-11-26 19:25:55 |     stack trained in 64s (ANN stopped after 18 epochs); meta weights RF/XGB/ANN = [13.76, -6.3, -0.78]
+2026-11-26 19:25:55 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:25:55 |     model                                                                     
+2026-11-26 19:25:55 |     rf             0.9544     0.9028  0.7136 0.7971    0.8857   0.9076  0.8264
+2026-11-26 19:25:55 |     xgb            0.9567     0.9083  0.7288 0.8087    0.8921   0.9110  0.8349
+2026-11-26 19:25:55 |     ann            0.9536     0.8893  0.7200 0.7958    0.8848   0.9020  0.8151
+2026-11-26 19:25:55 |     rf_ann_vote    0.9537     0.8864  0.7240 0.7970    0.8854   0.9082  0.8307
+2026-11-26 19:25:55 |     stack          0.9495     0.8645  0.7096 0.7794    0.8755   0.8953  0.7752
+2026-11-26 19:25:55 |     gray zone [0.45, 0.65]: review 1.0% | false-ban rate 1.16% | missed-bot rate 28.6% | run 283s
+2026-11-26 19:25:55 | --- config=stack_only split=grouped seed=4
+2026-11-26 19:26:04 |   sizes: fit 34818 (4375 bots, 0 synthetic) | cal 4974 | test 9947 (1250 bots, 0 synthetic) | test chars whose account is also in fit: 0.0%
+2026-11-26 19:26:43 |     stack trained in 39s (ANN stopped after 30 epochs); meta weights RF/XGB/ANN = [2.22, 1.04, 3.39]
+2026-11-26 19:26:44 |                  accuracy  precision  recall     f1  macro_f1  roc_auc  pr_auc
+2026-11-26 19:26:44 |     model                                                                     
+2026-11-26 19:26:44 |     rf             0.9559     0.9159  0.7144 0.8027    0.8889   0.9052  0.8275
+2026-11-26 19:26:44 |     xgb            0.9577     0.9124  0.7336 0.8133    0.8947   0.9058  0.8328
+2026-11-26 19:26:44 |     ann            0.9531     0.8725  0.7336 0.7970    0.8853   0.9024  0.8031
+2026-11-26 19:26:44 |     rf_ann_vote    0.9538     0.8828  0.7288 0.7984    0.8862   0.9065  0.8299
+2026-11-26 19:26:44 |     stack          0.9540     0.8867  0.7264 0.7986    0.8863   0.9076  0.8310
+2026-11-26 19:26:44 |     gray zone [0.45, 0.65]: review 0.5% | false-ban rate 1.13% | missed-bot rate 26.6% | run 49s
+2026-11-26 19:26:44 | Run finished 2026-11-26 19:26:44 (elapsed 52.1 min, no errors) -> results\runs.csv
