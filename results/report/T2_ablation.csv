@@ -1,0 +1,6 @@
+Configuration,Seeds,Accuracy (%),ROC-AUC,PR-AUC,Bot recall
+Full pipeline,3,95.39 ± 0.12,0.904 ± 0.011,0.807 ± 0.025,0.725 ± 0.014
+Without CTGAN,3,95.83 ± 0.24,0.915 ± 0.008,0.847 ± 0.013,0.734 ± 0.014
+Without EGBAD,3,95.52 ± 0.23,0.906 ± 0.007,0.818 ± 0.008,0.739 ± 0.013
+Without both (plain stack),3,95.83 ± 0.25,0.917 ± 0.008,0.850 ± 0.014,0.735 ± 0.015
+CTGAN fitted on all data before the split (leak test),3,97.40 ± 0.10,0.987 ± 0.001,0.992 ± 0.001,0.962 ± 0.002

@@ -7,3 +7,9 @@ data/
 # course briefs, the paper PDF and the Deliverable 1 report stay out of the public repo
 *.pdf
 *.docx
+# Office lock files created while a document is open
+~$*
+# Deliverable 3 manuscript text and plan: keep out of the public repo until the Turnitin check and submission are done
+build_report.py
+build_plan.py
+/report/

@@ -56,7 +56,7 @@ All our guesses are in `pipeline.py` → `HPARAMS` and printed at the top of eve
 Accuracy and ROC-AUC are the usual headline numbers, but with 87.4% humans a model that always says "human" scores 87.4% accuracy (see `model_comparison.csv`, Deliverable 1). ROC-AUC hides how many innocent players are hit at the operating point. For bans, what matters is the false-ban rate on humans at the threshold actually used, and PR-AUC or recall at a fixed low false-positive rate for the bots. That is why our novelty is measured as "share of innocent players auto-banned, per segment".
 
 **Is the gap between your number and the paper's larger than the variation across random seeds?**
-- ROC-AUC: −0.012 vs seed SD 0.008 → 1.4 SDs: **within noise**.
+- ROC-AUC: −0.011 vs seed SD 0.008 → 1.4 SDs: **within noise**.
 - Accuracy: −0.64 pt vs SD 0.18 → 3.5 SDs; macro F1: −0.015 vs SD 0.005 → 3.1 SDs: **real but small**.
 - PR-AUC: −0.099 vs SD 0.020 → 5 SDs: **a real gap**.
 The paper reports no variance at all, so its own numbers could move by a similar amount.

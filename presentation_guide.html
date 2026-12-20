@@ -1,0 +1,456 @@
+<title>CS877 Deliverable 2 Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: study guide. Sticky contents rail on the left (desktop), one reading column on the right, slide-numbered sections in talk order. */
+:root {
+  --bg: #F6F8FB; --surface: #FFFFFF; --ink: #14213D; --text: #2B3648; --muted: #5C687C; --line: #DCE2EB;
+  --accent: #B4501C; --accent-fill: #E07A2E; --blue: #2F6FBF; --say: #FDF0E6; --say-line: #F1C9A9;
+  --good: #1F7A4D; --figure-bg: #F7F5F0;
+  --display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --body: "Inter", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1626; --surface: #152038; --ink: #EAF0F8; --text: #CAD3E2; --muted: #93A0B6; --line: #283550;
+  --accent: #F2A469; --accent-fill: #E07A2E; --blue: #8DB3EE; --say: #2A2333; --say-line: #5A4250;
+  --good: #6FCF9A; --figure-bg: #F7F5F0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1626; --surface: #152038; --ink: #EAF0F8; --text: #CAD3E2; --muted: #93A0B6; --line: #283550;
+  --accent: #F2A469; --accent-fill: #E07A2E; --blue: #8DB3EE; --say: #2A2333; --say-line: #5A4250;
+  --good: #6FCF9A; --figure-bg: #F7F5F0; color-scheme: dark }
+
+body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+nav.toc p { font-family: var(--display); font-weight: 600; color: var(--ink); margin: 0 0 8px; letter-spacing: .04em; text-transform: uppercase; font-size: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: flex; gap: 10px; padding: 5px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--surface); color: var(--ink); outline: none; }
+nav.toc a span { color: var(--accent); font-variant-numeric: tabular-nums; min-width: 22px; font-weight: 600; }
+@media (max-width: 860px) { nav.toc { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+
+main { min-width: 0; display: grid; gap: 56px; }
+header.top h1 { font-family: var(--display); color: var(--ink); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.lede { font-size: 18px; color: var(--text); max-width: 68ch; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+
+section { display: grid; gap: 16px; scroll-margin-top: 24px; }
+section > * { max-width: 72ch; margin: 0; }
+section > .wide { max-width: none; }
+h2 { font-family: var(--display); color: var(--ink); font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; display: flex; gap: 14px; align-items: baseline; }
+h2 .num { font-size: 14px; color: var(--surface); background: var(--accent-fill); border-radius: 999px; min-width: 30px; height: 30px; display: inline-grid; place-items: center; flex: none; transform: translateY(-3px); font-family: var(--body); font-weight: 700; }
+h3 { font-family: var(--display); color: var(--ink); font-size: 19px; margin: 8px 0 0; }
+p, li { color: var(--text); }
+strong { color: var(--ink); }
+ul, ol { padding-left: 22px; margin: 0; display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--blue); }
+
+.say { background: var(--say); border: 1px solid var(--say-line); border-radius: 10px; padding: 14px 18px; }
+.say .lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.say p { margin: 0; color: var(--ink); }
+.say p + p { margin-top: 8px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: none; }
+.stat { display: grid; gap: 2px; }
+.stat .v { font-family: var(--display); font-size: 30px; color: var(--ink); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 14px; color: var(--muted); }
+
+.steps { list-style: none; padding: 0; display: grid; gap: 12px; max-width: none; counter-reset: s; }
+.steps > li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 16px 62px; position: relative; counter-increment: s; }
+.steps > li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 999px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.steps h3 { margin: 0 0 4px; }
+.steps p { margin: 4px 0 0; }
+.steps .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+
+.tbl { overflow-x: auto; max-width: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.bad { color: var(--accent); font-weight: 600; }
+td.ok { color: var(--good); font-weight: 600; }
+
+figure { margin: 0; max-width: none; display: grid; gap: 8px; }
+figure .frame { background: var(--figure-bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+figure.shot .frame { background: #0C0C0C; }
+figcaption { font-size: 14px; color: var(--muted); max-width: 80ch; }
+
+.eq { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 20px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; overflow-x: auto; max-width: none; }
+dl.sym { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+dl.sym dt { font-family: "Cambria Math", Cambria, Georgia, serif; color: var(--ink); font-weight: 600; }
+dl.sym dd { margin: 0; color: var(--text); }
+
+.qa { display: grid; gap: 10px; max-width: none; }
+.qa .q { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.qa .q h3 { margin: 0 0 6px; font-size: 17px; }
+.qa .q p { margin: 0; }
+.qa .q p + p { margin-top: 6px; }
+.timing td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+/* Print / PDF: A4, one column, contents box on top, nothing split across pages. */
+@media print {
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  html { scroll-behavior: auto; }
+  body { font-size: 10.5pt; line-height: 1.5; background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  nav.toc { position: static; margin: 0 0 18pt; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10pt 14pt; break-inside: avoid; }
+  nav.toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main { display: block; }
+  main > * + * { margin-top: 26pt; }
+  section { display: block; }
+  section > * { max-width: none; }
+  section > * + * { margin-top: 9pt; }
+  h2 { font-size: 19pt; break-after: avoid; }
+  h3 { font-size: 13pt; break-after: avoid; }
+  header.top h1 { font-size: 26pt; }
+  .say, .panel, .steps > li, .qa .q, figure, .eq, dl.sym, tr, .grid2 { break-inside: avoid; }
+  .eq { break-after: avoid; }   /* keep each equation with its list of symbols */
+  .tbl { overflow: visible; }
+  table { font-size: 9.5pt; }
+  th, td { padding: 6px 9px; }
+  figure .frame { overflow: visible; }
+  figure img { max-height: 120mm; width: auto; max-width: 100%; margin: 0 auto; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#story"><span>0</span>The story in one minute</a></li>
+    <li><a href="#background"><span>A</span>Background you need</a></li>
+    <li><a href="#metrics"><span>B</span>How to read the numbers</a></li>
+    <li><a href="#tests"><span>C</span>What we ran</a></li>
+    <li><a href="#s1"><span>1</span>Slide 1 · Paper and status</a></li>
+    <li><a href="#s2"><span>2</span>Slide 2 · The method</a></li>
+    <li><a href="#s3"><span>3</span>Slide 3 · Results</a></li>
+    <li><a href="#s4"><span>4</span>Slide 4 · Mismatches</a></li>
+    <li><a href="#s5"><span>5</span>Slide 5 · Novelty</a></li>
+    <li><a href="#s6"><span>6</span>Slide 6 · Next plan</a></li>
+    <li><a href="#script"><span>S</span>Five-minute script</a></li>
+    <li><a href="#qa"><span>Q</span>Questions to expect</a></li>
+    <li><a href="#laptop"><span>L</span>Have this open</a></li>
+    <li><a href="#glossary"><span>G</span>Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">CS877 · Project Deliverable 2 · Reproduction status</p>
+  <h1>Your presentation, explained from zero</h1>
+  <p class="lede">Read this once from top to bottom. It explains the paper, the data, every step of the method, what we ran, what every number on your slides means, and what to say. Every number here comes from your own runs (the files in <code>logs/</code> and <code>results/</code>).</p>
+  <div class="meta"><span><b>Deck</b> 00000582485_Syed_Muhammad_Usama_Bin_Aqil.pptx</span><span><b>Code</b> github.com/Usama-1097/cs877-gamebot-reproduction</span><span><b>Talk</b> 6 slides, 5 minutes, then questions</span></div>
+</header>
+
+<section id="story">
+  <h2><span class="num">0</span>The story in one minute</h2>
+  <p>If you remember nothing else, remember these five sentences. They are your whole talk.</p>
+  <div class="say"><span class="lbl">The whole talk in five sentences</span>
+    <p>1. The paper claims a stacked model detects bots in the online game Aion with 95.98% accuracy and sends unclear cases to a human.</p>
+    <p>2. I rebuilt its whole pipeline and ran it 5 times: accuracy, macro F1 and ROC-AUC come within 1.7% of the paper, but PR-AUC is 11% lower, so it is <strong>partially reproduced</strong>.</p>
+    <p>3. Testing each part showed the paper’s synthetic bots (CTGAN) actually make the model worse, and its anomaly score adds nothing.</p>
+    <p>4. The paper’s “send to human” rule (a fixed 0.45–0.65 band) bans innocent heavy players about 27 times more often than light players, and nothing limits it.</p>
+    <p>5. My novelty sets the ban line separately for each player group, using conformal prediction, so no group goes over 0.5% false bans; it costs a little more human review (10.1% instead of 7.3%).</p>
+  </div>
+</section>
+
+<section id="background">
+  <h2><span class="num">A</span>Background you need</h2>
+  <h3>What a game bot is, and why it matters</h3>
+  <p>In online games like Aion (an MMORPG, a massively multiplayer role-playing game), some players run software that plays for them: it farms items and experience 24 hours a day. This hurts the game economy and honest players. The game company bans accounts it catches. Banning an innocent player is very costly (angry customers, disputes), so a good detector must catch bots <strong>and</strong> rarely accuse humans.</p>
+
+  <h3>The data</h3>
+  <p>The public “Game Bot Detection” dataset from the OCS Lab at Korea University (HKSecurity). It covers 88 days of Aion in 2010.</p>
+  <div class="grid2">
+    <div class="panel stat"><span class="v">49,739</span><span class="k">characters (one row each), from 27,181 accounts</span></div>
+    <div class="panel stat"><span class="v">115</span><span class="k">behaviour features per character, in 5 tables</span></div>
+    <div class="panel stat"><span class="v">6,250</span><span class="k">bots (12.6%); the other 43,489 are humans</span></div>
+    <div class="panel stat"><span class="v">87.4%</span><span class="k">accuracy of a useless model that always says “human”</span></div>
+  </div>
+  <p>The 115 features come in five groups: <strong>player information</strong> (login days, playtime, money, IP count, level), <strong>actions</strong> (how often they sit, gain experience, pick up items, die, teleport), <strong>group activity</strong> (party time, guild actions), <strong>social diversity</strong> (how varied their contacts are) and <strong>network measures</strong> (how they sit in the trade, party, whisper and friend networks). The label “bot” comes from the company’s ban list, checked by staff.</p>
+
+  <h3>The paper</h3>
+  <p>Vinay K. and Sriram Sankaran (Amrita Vishwa Vidyapeetham), <em>Generative AI-based approach for player behavior analysis and gray area identification</em>, Frontiers in Artificial Intelligence 9:1730018, 2026. Its headline (abstract and Table 11): a stacked ensemble reaches <strong>95.98% accuracy, ROC-AUC 0.915 and macro F1 0.90</strong>. It also says players can be in a “gray area”, neither clearly bot nor clearly human, and those should go to a human moderator.</p>
+  <p>One catch you must know: the paper says it has three classes (43,200 legitimate, 4,570 bot, 1,969 gray-area), but the public data only has two (bot or human). The gray-area labels were never released, so that part cannot be reproduced by anyone.</p>
+</section>
+
+<section id="metrics">
+  <h2><span class="num">B</span>How to read the numbers</h2>
+  <p>Our test set has 9,948 characters: 1,250 bots and 8,698 humans. Averaged over our 5 runs, the paper’s model on that test set does roughly this:</p>
+  <div class="grid2">
+    <div class="panel stat"><span class="v">≈ 901</span><span class="k">bots caught (out of 1,250)</span></div>
+    <div class="panel stat"><span class="v">≈ 349</span><span class="k">bots missed</span></div>
+    <div class="panel stat"><span class="v">≈ 114</span><span class="k">humans wrongly flagged (out of 8,698)</span></div>
+  </div>
+  <p>Every metric on your slides is a different way of summarising those counts:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Metric</th><th>Plain meaning</th><th>Ours</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Accuracy</strong></td><td>Share of all players labelled correctly. Looks high even for bad models here, because 87.4% are human.</td><td>95.34%</td></tr>
+      <tr><td><strong>Recall</strong> (bot class)</td><td>Of all real bots, how many we caught. 901 / 1,250.</td><td>0.72</td></tr>
+      <tr><td><strong>Precision</strong> (bot class)</td><td>Of everyone we flagged, how many really were bots.</td><td>0.89</td></tr>
+      <tr><td><strong>F1</strong></td><td>One number that balances precision and recall (their harmonic mean).</td><td>0.80</td></tr>
+      <tr><td><strong>Macro</strong> average</td><td>Compute the metric for bots and for humans separately, then average the two. Humans are easy, so macro numbers are higher than bot-only numbers.</td><td>macro F1 0.885</td></tr>
+      <tr><td><strong>ROC-AUC</strong></td><td>If you pick one random bot and one random human, how often does the model give the bot a higher score? 0.5 is guessing, 1.0 is perfect.</td><td>0.904</td></tr>
+      <tr><td><strong>PR-AUC</strong></td><td>Average precision across all thresholds. Harsher than ROC-AUC when bots are rare, so it is the best single number for this problem.</td><td>0.807</td></tr>
+      <tr><td><strong>± SD</strong></td><td>Standard deviation over the 5 runs (seeds). It shows how much a number moves just from a different random split.</td><td>e.g. ± 0.008</td></tr>
+    </tbody>
+  </table></div>
+  <div class="say"><span class="lbl">If asked “why macro?”</span><p>The paper never says how it averaged precision, recall and F1. Its abstract calls the F1 “macro”, so I compare macro numbers. I also report the bot-only numbers so nothing is hidden.</p></div>
+</section>
+
+<section id="tests">
+  <h2><span class="num">C</span>What we ran, and why</h2>
+  <p>Every run splits the 49,739 characters the same way: <strong>70%</strong> to train (34,817), <strong>10%</strong> held back to calibrate probabilities (4,974) and <strong>20%</strong> to test (9,948). The paper used 80/20; we took the 10% calibration slice out of its 80%, because the paper calibrates but never says on what data. All of it ran on your RTX 3050 GPU (scikit-learn’s Random Forest has no GPU version on Windows, so that part used the CPU).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Experiment</th><th>What it is</th><th>Why we ran it</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Full pipeline</strong></td><td>The paper’s method, all parts on</td><td>The headline reproduction</td><td>5 seeds × 2 splits</td></tr>
+      <tr><td><strong>Plain stack</strong></td><td>Same model without CTGAN and EGBAD</td><td>Do the paper’s extra parts help?</td><td>5 seeds × 2 splits</td></tr>
+      <tr><td><strong>No CTGAN / No EGBAD</strong></td><td>Remove one part at a time (ablation)</td><td>Which part helps or hurts</td><td>3 seeds each</td></tr>
+      <tr><td><strong>Leak test</strong></td><td>Make synthetic bots from all data, then split</td><td>Could leakage explain the paper’s higher numbers?</td><td>3 seeds</td></tr>
+      <tr><td><strong>Account-grouped split</strong></td><td>All characters of one account stay on the same side</td><td>59.5% of test characters share an account with training ones</td><td>with the 5-seed runs</td></tr>
+      <tr><td><strong>CTGAN amount sweep</strong></td><td>Add 25%, 50% of the synthetic bots instead of 100%</td><td>Which setting the result is most sensitive to</td><td>3 seeds each</td></tr>
+      <tr><td><strong>Conformal triage</strong></td><td>Our novelty, on the saved predictions</td><td>Slide 5</td><td>5 seeds × 2 splits</td></tr>
+    </tbody>
+  </table></div>
+  <p>The main run (20 model fits) took 52.1 minutes. One full-pipeline fit: about 3 minutes for CTGAN, 25 seconds for EGBAD and 1 minute for the stacked model.</p>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>Slide 1 · Paper and current status</h2>
+  <p>The brief asks for the title, journal, year, the one result you reproduce, your status in one of three fixed phrases, and one line on what changed since Deliverable 1. The slide has all of them.</p>
+  <ul>
+    <li><strong>Result you reproduce:</strong> the stacked model’s 95.98% accuracy, ROC-AUC 0.915, macro F1 0.90.</li>
+    <li><strong>Status:</strong> <em>Partially reproduced.</em> Close on accuracy, macro F1 and ROC-AUC; PR-AUC 11% lower; gray-area class impossible.</li>
+    <li><strong>Since Deliverable 1:</strong> then you had one Random Forest (95.69% accuracy). Now you have the paper’s whole pipeline, run 5 times on two split protocols, with ablations, a leakage test and the novelty.</li>
+  </ul>
+  <div class="say"><span class="lbl">Say this (40 seconds)</span><p>“I’m reproducing a 2026 Frontiers in AI paper that detects game bots in Aion. Its headline is a stacked model with 95.98% accuracy and ROC-AUC 0.915. My status is partially reproduced: three of the headline numbers come within 1.7%, but PR-AUC is 11% lower, and the paper’s gray-area class isn’t in the public data. Since Deliverable 1 I went from one Random Forest to the full pipeline, five seeds, two split protocols, ablations and a leakage test.”</p></div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>Slide 2 · The method in your own words</h2>
+  <p>The pipeline has five boxes, left to right. Here is each one in plain words.</p>
+  <ol class="steps">
+    <li><span class="tag">Input</span><h3>115 features per character</h3><p>The raw counts are very skewed: some features have a maximum 600 times their 99th percentile. So we take log(1 + x) and standardise. Trees don’t care; the neural networks need it.</p></li>
+    <li><span class="tag">EGBAD</span><h3>Anomaly score A(x)</h3><p>A small neural network learns to compress a <em>human</em> player into 16 numbers (encoder E) and rebuild them (decoder D). A third part, the critic C, checks that those 16 numbers look like a normal bell-curve sample. Because it only ever saw humans, a bot rebuilds badly or lands somewhere odd, so its score is high. The score and its two parts become three extra features.</p></li>
+    <li><span class="tag">CTGAN</span><h3>Synthetic bots</h3><p>Bots are only 12.6% of the data. CTGAN is a generative model for tables: it learns what real training bots look like and generates 26,067 fake ones, until bots and humans are 1:1 in training. Only the training part gets them, never the test set. A quality check (a KS test per feature) rejects bad batches.</p></li>
+    <li><span class="tag">Stack</span><h3>Random Forest · XGBoost · neural net</h3><p>Three different models each give a bot probability. A logistic regression (the “meta-learner”) learns how much to trust each one. It is trained on <em>out-of-fold</em> probabilities: each base model predicts players it was not trained on, so the meta-learner sees honest scores.</p></li>
+    <li><span class="tag">Triage</span><h3>Calibrate, then decide</h3><p>Platt scaling turns scores into real probabilities, fitted on the 10% calibration slice. The paper’s rule: above 0.65 ban, 0.45 to 0.65 send to a human, below 0.45 clear.</p></li>
+  </ol>
+  <h3>Equation 1 · the anomaly score</h3>
+  <div class="eq">A(x) = α · ‖x − D(E(x))‖² / d + (1 − α) · [ −log C(E(x)) ]</div>
+  <dl class="sym">
+    <dt>x</dt><dd>one character’s 115 scaled features</dd>
+    <dt>d</dt><dd>the number of features, 115 (dividing by d gives an average error)</dd>
+    <dt>E(x)</dt><dd>the encoder’s 16-number summary of x, called z</dd>
+    <dt>D(E(x))</dt><dd>the decoder’s rebuild of x; ‖x − D(E(x))‖² is how badly it rebuilt</dd>
+    <dt>C(z)</dt><dd>the critic’s probability that z came from a standard normal distribution; −log C is large when z looks wrong</dd>
+    <dt>α</dt><dd>how much weight goes to the rebuild error; 0.9, our guess, because the paper gives no value</dd>
+  </dl>
+  <h3>Equation 2 · the meta-learner</h3>
+  <div class="eq">p(bot | x) = σ( w₁·p_RF + w₂·p_XGB + w₃·p_ANN + b )</div>
+  <dl class="sym">
+    <dt>p_RF, p_XGB, p_ANN</dt><dd>bot probabilities from the Random Forest, XGBoost and the neural net</dd>
+    <dt>w₁, w₂, w₃, b</dt><dd>weights and bias learned by logistic regression</dd>
+    <dt>σ</dt><dd>the logistic (sigmoid) function, which squeezes any number into 0–1</dd>
+  </dl>
+  <div class="say"><span class="lbl">Say this (1 minute)</span><p>“Four stages. Each player is 115 behaviour features. An autoencoder trained only on humans gives an anomaly score: bots rebuild badly, so they score high. CTGAN generates synthetic bots to balance the training data. Then a Random Forest, XGBoost and a neural net each vote, and a logistic regression learns how much to trust each. Finally the probability is calibrated and the paper sends 0.45 to 0.65 to a human.”</p></div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>Slide 3 · Reproduction results</h2>
+  <p>Same metric, same dataset, same split protocol as the paper (stratified, 20% test). “Gap” is ours minus the paper’s; “Gap %” divides that by the paper’s value.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Proposed model</th><th>Paper</th><th>Ours, 5 seeds</th><th>Gap</th><th>Gap %</th><th>Gap in seed SDs</th></tr></thead>
+    <tbody>
+      <tr><td>Accuracy</td><td>95.98%</td><td>95.34 ± 0.18%</td><td>−0.64 pt</td><td>−0.7%</td><td>3.5</td></tr>
+      <tr><td>Precision (macro)</td><td>0.94</td><td>0.924 ± 0.005</td><td>−0.016</td><td>−1.7%</td><td>3.1</td></tr>
+      <tr><td>Recall (macro)</td><td>0.91</td><td>0.854 ± 0.006</td><td>−0.056</td><td class="bad">−6.2%</td><td>9.1</td></tr>
+      <tr><td>F1 (macro)</td><td>0.90</td><td>0.885 ± 0.005</td><td>−0.015</td><td>−1.7%</td><td>3.1</td></tr>
+      <tr><td>ROC-AUC</td><td>0.915</td><td>0.904 ± 0.008</td><td>−0.011</td><td class="ok">−1.3%</td><td class="ok">1.4 (noise)</td></tr>
+      <tr><td>PR-AUC</td><td>0.906</td><td>0.807 ± 0.020</td><td>−0.099</td><td class="bad">−10.9%</td><td>5.0</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How to read “gap in seed SDs”</h3>
+  <p>Divide the gap by the standard deviation across our 5 runs. Under about 2, the difference could just be luck of the split (ROC-AUC, 1.4). Around 3 to 4 it is real but small (accuracy, F1). PR-AUC at 5 is a real miss. The paper reports no standard deviation at all, so its own numbers could move by a similar amount.</p>
+  <h3>How your setup differs from the paper (also on the slide)</h3>
+  <ul>
+    <li>2 classes with 6,250 bots, because the public data has no gray-area labels (paper: 3 classes).</li>
+    <li>115 public features (the paper says it used 65, but not which).</li>
+    <li>70 / 10 / 20 split, with 10% held out for calibration (paper: 80 / 20).</li>
+    <li>CTGAN trained for 100 epochs (paper: not stated), with generated values rounded to real ones (explained in Slide 4 Q&amp;A).</li>
+    <li>EGBAD size, α = 0.9, Random Forest and XGBoost settings: all guessed, all listed in <code>pipeline.py</code> and printed at the top of every log.</li>
+    <li>log(1 + x) before scaling; GPU instead of the paper’s CPU.</li>
+    <li>Full scale: more CTGAN epochs should not close the gap, because removing CTGAN entirely <em>raises</em> PR-AUC.</li>
+  </ul>
+  <h3>The screenshot</h3>
+  <figure class="shot">
+    <div class="frame"><img src="screenshots/headline_log_tail_slide.png" alt="Terminal screenshot of the last lines of the run log. Every line starts with 2026-11-26 19:26:44, then per-model metrics for rf, xgb, ann, rf_ann_vote and stack, a gray-zone line, and Run finished 2026-11-26 19:26:44 (elapsed 52.1 min, no errors) -> results\runs.csv."></div>
+    <figcaption>The end of <code>logs/headline_20261126_183437.log</code>, taken from your terminal. The brief requires the date and time to be visible: every line starts with it.</figcaption>
+  </figure>
+  <p>How to read one line: <code>2026-11-26 19:26:44 | stack 0.9540 0.8867 0.7264 …</code> is the timestamp, then the model, then accuracy, precision, recall, F1, macro F1, ROC-AUC, PR-AUC. The last line says the whole 52.1-minute run finished with no errors. This block is the last of the 20 runs: the plain stack on the account-grouped split, seed 4. The headline numbers in the table are the averages of all five full-pipeline runs, kept in <code>results/runs.csv</code>.</p>
+  <div class="say"><span class="lbl">Say this (50 seconds)</span><p>“Same metric, same data, same split as the paper, five seeds. Accuracy, macro F1 and ROC-AUC land within 1.7%; the ROC-AUC gap is only 1.4 seed standard deviations, so it’s within noise. PR-AUC is the one clear miss, 11% lower. Here are the differences in my setup, and this is my own run log with timestamps.”</p></div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>Slide 4 · Mismatches and challenges</h2>
+  <p>The brief wants four things for each gap: what happened, the likely cause, what you tried, and what came of it. “It didn’t work” scores almost nothing; a diagnosis scores well. Here are your four, explained.</p>
+  <ol class="steps">
+    <li><h3>Bot recall and PR-AUC are below the paper</h3>
+      <p><strong>Happened:</strong> bot recall 0.72 and PR-AUC 0.81 against the paper’s 0.91 and 0.906.</p>
+      <p><strong>Cause:</strong> the paper never says how it averaged precision, recall and F1. Its own numbers don’t add up: an F1 of 0.90 cannot come from precision 0.94 and recall 0.91 (that gives 0.925).</p>
+      <p><strong>Tried:</strong> scored both ways, macro and bot-only. <strong>Result:</strong> macro F1 0.885 against 0.90 is close; PR-AUC stays 0.10 short.</p></li>
+    <li><h3>The paper’s extra parts make the model worse</h3>
+      <p><strong>Happened:</strong> PR-AUC 0.807 with CTGAN and EGBAD, 0.845 without them.</p>
+      <p><strong>Cause:</strong> synthetic bots are easier to fit than real ones; the meta-learner then trusts the Random Forest too much (seed 0 weights: Random Forest 12.8, XGBoost −5.6, neural net −0.1).</p>
+      <p><strong>Tried:</strong> removed one part at a time, and varied how many synthetic bots are added. <strong>Result:</strong> no CTGAN gives PR-AUC 0.847; EGBAD adds almost nothing (alone it only reaches ROC-AUC 0.76). PR-AUC only drops at full 1:1 balance, the paper’s setting.</p></li>
+    <li><h3>Could leakage explain the paper’s higher numbers?</h3>
+      <p><strong>Happened:</strong> the paper says real and synthetic data “were combined” but never says whether that was before or after the train/test split.</p>
+      <p><strong>Tried:</strong> made synthetic bots from all data, mixed them in, then split. <strong>Result:</strong> accuracy 97.4%, ROC-AUC 0.987, PR-AUC 0.992, far above even the paper. So that leak is possible but is not the whole story.</p></li>
+    <li><h3>Characters from the same account</h3>
+      <p><strong>Happened:</strong> 59.5% of test characters belong to an account that also has characters in training. <strong>Cause:</strong> 10,701 accounts own several characters, and labels are per account, so the model might just recognise the account.</p>
+      <p><strong>Tried:</strong> kept each account on one side of the split. <strong>Result:</strong> ROC-AUC 0.896 against 0.904, PR-AUC 0.786 against 0.807: a small optimistic bias, about one seed SD. The paper’s protocol is only slightly flattering.</p></li>
+  </ol>
+  <figure>
+    <div class="frame"><img src="figures/protocols.png" alt="Dot chart comparing the paper's reported numbers with ours on the random split, the account-grouped split and the leak test, for accuracy, macro F1, ROC-AUC and PR-AUC. The leak test is far above everything; our random and grouped results sit just below the paper except for PR-AUC, which is clearly lower."></div>
+    <figcaption>Backup chart (not on the slides, useful if asked): grey diamonds are the paper, blue is our main result, dark squares the account-grouped split, orange triangles the leak test. Bars on blue are ± 1 SD.</figcaption>
+  </figure>
+  <div class="say"><span class="lbl">Say this (1 minute)</span><p>“Four gaps. One: our bot recall and PR-AUC are lower, but the paper never says how it averaged, and its F1 doesn’t match its own precision and recall. Two: the paper’s synthetic bots actually hurt; removing CTGAN raises PR-AUC from 0.807 to 0.847. Three: generating bots before the split inflates everything to 0.99, far past the paper, so that alone doesn’t explain it. Four: 60% of test characters share an account with training ones, but splitting by account costs only about one seed SD.”</p></div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>Slide 5 · Your novelty</h2>
+  <h3>The problem</h3>
+  <p>The paper’s “send to a human” rule is a fixed band: probability 0.45 to 0.65. Nothing in it controls how many innocent players get banned. When we split players into four groups by total playtime (cut at about 10, 40 and 155 hours), the band auto-bans <strong>2.48%</strong> of innocent heavy players but only <strong>0.09%</strong> of light players, about 27 times more. Heavy players look bot-like because bots also play very long hours.</p>
+  <h3>The idea in plain words (conformal prediction)</h3>
+  <p>Take the 4,974 calibration players the model never trained on. In each playtime group, look only at the innocent ones and their bot scores. Put the ban line just above the scores of 99.5% of them (with a tiny correction for sample size). A new innocent player in that group then crosses the line at most 0.5% of the time, on average. That promise comes from math, not from tuning: it holds whenever calibration and test players are alike (“exchangeable”). Players who don’t clearly fall on one side go to a human.</p>
+  <div class="eq">ban threshold for group g = the ⌈(n + 1)(1 − ε)⌉-th smallest bot score among the n calibration humans in group g</div>
+  <p>ε is the cap you choose (here 0.5%). A second cap, 20%, limits how many bots are cleared without review.</p>
+  <figure>
+    <div class="frame"><img src="figures/segments_random.png" alt="Bar chart of innocent players auto-banned per playtime quartile. Paper's fixed band: 0.09, 0.17, 1.46 and 2.48 percent, review 0.8%. Class-conditional CP: 0.03, 0.05, 0.63 and 1.17 percent, review 7.3%. Ours: 0.44, 0.29, 0.38 and 0.41 percent, review 10.1%. A dashed line marks the 0.5% cap."></div>
+    <figcaption>The chart on slide 5 (5-seed means, paper’s split protocol). Read it group by group: grey and blue bars climb past the dashed 0.5% line for heavy players; orange stays under it everywhere.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>Light</th><th>Q2</th><th>Q3</th><th>Heavy</th><th>Sent to review</th></tr></thead>
+    <tbody>
+      <tr><td>Paper’s fixed band</td><td>0.09%</td><td>0.17%</td><td class="bad">1.46%</td><td class="bad">2.48%</td><td>0.8%</td></tr>
+      <tr><td>Class-conditional CP (Singh et al.)</td><td>0.03%</td><td>0.05%</td><td class="bad">0.63%</td><td class="bad">1.17%</td><td>7.3%</td></tr>
+      <tr><td><strong>Ours: per-group CP</strong></td><td class="ok">0.44%</td><td class="ok">0.29%</td><td class="ok">0.38%</td><td class="ok">0.41%</td><td>10.1%</td></tr>
+      <tr><td>Ours, account-grouped split</td><td class="ok">0.35%</td><td class="ok">0.41%</td><td class="ok">0.38%</td><td class="ok">0.41%</td><td>11.8%</td></tr>
+    </tbody>
+  </table></div>
+  <p>The cost is honest: more players go to human review (10.1% instead of 7.3%), mostly heavy players. Interesting side fact: on our model the paper’s band sends only 0.8% to review, while the paper reports 6.8%. A band in probability units has no fixed meaning; it depends on how the model is calibrated. That is the core argument for defining the rule by an error rate instead.</p>
+  <h3>Why it is new (the brief requires two papers from 2024 or later)</h3>
+  <ul>
+    <li><strong>Singh et al., 2026 (arXiv 2607.27143):</strong> uses class-conditional conformal prediction and sends unclear cases to humans, but guarantees only per class (bots vs humans), not per player group, and uses no game data. They list group guarantees as future work.</li>
+    <li><strong>Son &amp; Kim, 2025 (arXiv 2508.20578, NCSOFT):</strong> human-AI bot review in MMORPGs, but gives no bound on false bans and no evaluation against known labels.</li>
+  </ul>
+  <div class="say"><span class="lbl">Say this (1 minute)</span><p>“The paper’s contribution is the gray zone, but its 0.45–0.65 band is hand-picked and bans innocent heavy players 27 times more often than light ones. I set the ban line separately for each playtime group with split conformal prediction, which guarantees each group stays under a cap I choose, here 0.5%. Over five seeds every group stays between 0.29 and 0.44%. The closest published method still bans 1.17% of heavy players. The price is review load, 10.1% instead of 7.3%.”</p></div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>Slide 6 · Next plan</h2>
+  <p>Project deadline: 5 December 2026. The reproduction is done; the remaining days go to making the novelty solid.</p>
+  <ol class="steps">
+    <li><span class="tag">27–29 Nov</span><h3>Widen the novelty study</h3><p>Groups by level and account size, not only playtime; caps from 0.1% to 2%; 10 seeds. A guarantee shown on one arbitrary grouping is weak evidence.</p></li>
+    <li><span class="tag">29 Nov – 1 Dec</span><h3>Stronger baselines</h3><p>Conformal risk control, and a fixed band tuned per group (which can hit targets on average but has no guarantee).</p></li>
+    <li><span class="tag">1–3 Dec</span><h3>Explain the flags</h3><p>SHAP on the false bans in each group, to show why heavy players get flagged; compare isotonic and Platt calibration.</p></li>
+    <li><span class="tag">3–4 Dec</span><h3>Write-up and repository</h3><p>Final report; a one-command rerun so a fresh clone reproduces every number.</p></li>
+    <li><span class="tag">5 Dec</span><h3>Submit</h3><p>Report, code and logs on LMS.</p></li>
+  </ol>
+  <div class="say"><span class="lbl">Say this (30 seconds)</span><p>“Nine days left. I’ll test the guarantee on more player groupings, compare against stronger baselines, use SHAP to explain why heavy players get flagged, and finish the report. The code and logs are already public on GitHub.”</p></div>
+</section>
+
+<section id="script">
+  <h2><span class="num">S</span>Five-minute script</h2>
+  <p>The timer stops you at 5:00 wherever you are. Practise once with a stopwatch.</p>
+  <div class="tbl timing"><table>
+    <thead><tr><th>Time</th><th>Slide</th><th>Must say</th><th>Can skip if late</th></tr></thead>
+    <tbody>
+      <tr><td>0:00–0:40</td><td>1 Paper &amp; status</td><td>Headline 95.98%, “partially reproduced”, what changed</td><td>Dataset size</td></tr>
+      <tr><td>0:40–1:40</td><td>2 Method</td><td>The four stages; point at A(x) and name E, D, C, α</td><td>The meta-learner equation details</td></tr>
+      <tr><td>1:40–2:30</td><td>3 Results</td><td>Within 1.7% on three numbers; PR-AUC −11%; ROC-AUC gap is 1.4 SDs</td><td>Reading the differences list aloud</td></tr>
+      <tr><td>2:30–3:30</td><td>4 Mismatches</td><td>One sentence per row; CTGAN hurts is the headline</td><td>Row 4 detail</td></tr>
+      <tr><td>3:30–4:30</td><td>5 Novelty</td><td>27× disparity → per-group cap → all groups ≤ 0.44% → costs 10.1% review</td><td>The second related paper</td></tr>
+      <tr><td>4:30–5:00</td><td>6 Plan</td><td>Deadline 5 Dec, four steps</td><td>Risks</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="qa">
+  <h2><span class="num">Q</span>Questions to expect</h2>
+  <p>The brief says the questions test whether you understand your own work. These are the six it lists, then a few more.</p>
+  <div class="qa">
+    <div class="q"><h3>Which hyperparameter is your result most sensitive to, and how do you know?</h3>
+      <p>How many synthetic bots CTGAN adds. I ran a sweep over 3 seeds: PR-AUC is 0.847 with none, 0.845 at a quarter of the gap, 0.844 at half, then drops to 0.807 at full 1:1 balance, the paper’s choice. That drop is about 2.5 seed SDs. Turning EGBAD on or off moves results by less than one SD.</p></div>
+    <div class="q"><h3>What did the paper leave out that you had to guess?</h3>
+      <p>How P, R and F1 are averaged; how the gray-area labels were made; which 65 features; CTGAN epochs and filter thresholds; whether augmentation was before or after the split; EGBAD size and α; Random Forest and XGBoost settings; what data Platt scaling used; seeds and variance. Every guess is in <code>pipeline.py</code> under <code>HPARAMS</code> and printed at the top of each log.</p></div>
+    <div class="q"><h3>Open your code and show me where the loss is computed.</h3>
+      <p>Neural net cross-entropy: <code>pipeline.py</code> line 229 (defined) and line 239 (computed each batch). EGBAD: line 122 critic loss, 126 rebuild error, 127 adversarial loss, 128 their sum. Meta-learner: logistic regression at line 277. Novelty thresholds: <code>conformal_triage.py</code> lines 40, 49 and 56.</p></div>
+    <div class="q"><h3>If you removed one component, what would happen and why?</h3>
+      <p>Removing CTGAN makes it better (PR-AUC 0.807 → 0.847), because synthetic bots are easy and make the meta-learner over-trust the Random Forest. Removing EGBAD changes nothing (its score alone only reaches ROC-AUC 0.76, and the trees already see the raw features). Removing the neural net would change nothing: its meta weight is about zero.</p></div>
+    <div class="q"><h3>Why did the authors use this metric, and is it the right one?</h3>
+      <p>Accuracy is the usual headline, but here a model that always says “human” already scores 87.4%. ROC-AUC hides how many innocent players get hit at the threshold you actually use. For bans, the right measure is the false-ban rate on humans at the operating point, plus PR-AUC for catching rare bots. That is exactly what my novelty measures.</p></div>
+    <div class="q"><h3>Is the gap larger than the variation across random seeds?</h3>
+      <p>For ROC-AUC, no: −0.011 against an SD of 0.008, 1.4 SDs. For accuracy and F1, yes but small, about 3 SDs. For PR-AUC, clearly yes, 5 SDs. And the paper reports no variance, so its own numbers could move too.</p></div>
+    <div class="q"><h3>Why did you round CTGAN’s outputs to real values?</h3>
+      <p>89 of the 115 features are whole-number counts, mostly 0, 1, 2. CTGAN outputs smooth decimals, so every batch failed the quality check (median KS distance 0.31). Rounding each value to the nearest one seen in real data brought it to 0.09, under the 0.20 limit.</p></div>
+    <div class="q"><h3>What does the conformal guarantee assume, and did it hold?</h3>
+      <p>That calibration and test players are exchangeable within each group. The guarantee is on average, so one run can sit slightly above the cap: 83% of seed × group results were under 0.5% on the random split and 78% on the account split, while the averages per group were 0.29–0.44%. It needs about 200 calibration humans per group for a 0.5% cap; we had about 1,100.</p></div>
+    <div class="q"><h3>Why use a GPU, and did it help?</h3>
+      <p>The anomaly model, neural net and XGBoost ran on the RTX 3050. CTGAN did not speed up (about 2.2 seconds per epoch on GPU and CPU alike), because it runs many tiny steps that keep the GPU waiting on Python. Random Forest has no GPU version on Windows.</p></div>
+  </div>
+</section>
+
+<section id="laptop">
+  <h2><span class="num">L</span>Have this open on your laptop</h2>
+  <p>The brief says to keep your code open during your slot. Open these before you start:</p>
+  <ul>
+    <li><code>pipeline.py</code> scrolled to line 120 (EGBAD losses) and line 229 (neural net loss).</li>
+    <li><code>conformal_triage.py</code> at line 40 (the conformal threshold).</li>
+    <li><code>logs/headline_20261126_183437.log</code> (your run log, if asked to prove the screenshot).</li>
+    <li><code>QA_notes.md</code> and this page.</li>
+    <li>The repository: github.com/Usama-1097/cs877-gamebot-reproduction</li>
+  </ul>
+  <p>Everything lives in <code>C:\Users\usama\OneDrive\Documents\AL ML Project</code>. The dataset stays in <code>C:\Users\usama\Downloads\11) Game Bot Detection</code>, and the code finds it there.</p>
+</section>
+
+<section id="glossary">
+  <h2><span class="num">G</span>Glossary</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td><strong>Ablation</strong></td><td>Removing one part of a method to see what it contributes.</td></tr>
+      <tr><td><strong>Autoencoder</strong></td><td>A network that compresses data and rebuilds it; things unlike its training data rebuild badly.</td></tr>
+      <tr><td><strong>Calibration</strong></td><td>Making a score mean a real probability (0.8 should be right 80% of the time). Platt scaling fits a small logistic curve to do it.</td></tr>
+      <tr><td><strong>Conformal prediction</strong></td><td>A way to set thresholds from held-out data so that an error rate is guaranteed on average.</td></tr>
+      <tr><td><strong>CTGAN</strong></td><td>Conditional Tabular GAN: a generative model that creates synthetic table rows.</td></tr>
+      <tr><td><strong>EGBAD</strong></td><td>Efficient GAN-Based Anomaly Detection; here, the encoder-decoder-critic anomaly scorer.</td></tr>
+      <tr><td><strong>Exchangeable</strong></td><td>Calibration and test data are interchangeable, like random draws from the same pool.</td></tr>
+      <tr><td><strong>KS test</strong></td><td>Kolmogorov-Smirnov: measures how different two distributions are (0 same, 1 completely different).</td></tr>
+      <tr><td><strong>Leakage</strong></td><td>Test information sneaking into training, which inflates scores.</td></tr>
+      <tr><td><strong>MMORPG</strong></td><td>Massively multiplayer online role-playing game, like Aion.</td></tr>
+      <tr><td><strong>Out-of-fold</strong></td><td>Predictions a model makes on data it was not trained on, used to train the meta-learner honestly.</td></tr>
+      <tr><td><strong>Seed</strong></td><td>The random number that decides the split and model randomness; different seeds give slightly different results.</td></tr>
+      <tr><td><strong>Stacking</strong></td><td>Combining several models by training another model on their outputs.</td></tr>
+      <tr><td><strong>Stratified split</strong></td><td>A split that keeps the same bot share (12.6%) in train and test.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>

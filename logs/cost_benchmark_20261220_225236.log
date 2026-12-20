@@ -1,0 +1,7 @@
+2026-12-20 22:52:36 | Run started 2026-12-20 22:52:36; device cuda; torch 2.15.0+cu132
+2026-12-20 22:53:03 |   Random Forest: train 7.1s, 11.3 ms/1000 rows, 33.2 ms/row, 25.9 MB
+2026-12-20 22:53:11 |   XGBoost (GPU): train 2.1s, 3.6 ms/1000 rows, 2.9 ms/row, 1.7 MB
+2026-12-20 22:53:31 |   Neural net (GPU): train 6.8s, 0.3 ms/1000 rows, 0.8 ms/row, 0.1 MB
+2026-12-20 22:57:04 |   Stacked RF+XGB+ANN: train 69.0s, 11.6 ms/1000 rows, 43.8 ms/row, 27.8 MB
+2026-12-20 22:57:04 |     EGBAD epoch   1/1  recon 0.9799  disc 1.4237
+2026-12-20 22:57:04 | Run finished 2026-12-20 22:57:04

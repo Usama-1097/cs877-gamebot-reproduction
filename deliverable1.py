@@ -22,6 +22,7 @@ _CANDIDATES = [
     Path(os.environ["GAMEBOT_DATA_DIR"]) if os.environ.get("GAMEBOT_DATA_DIR") else None,
     _HERE / "data" / "raw" / "extracted" / "1_1_Data Processing",
     _HERE.parent / "11) Game Bot Detection" / "1_1_Data Processing",
+    Path.home() / "Downloads" / "11) Game Bot Detection" / "1_1_Data Processing",   # where the zip was extracted
 ]
 DATA_DIR = next((p for p in _CANDIDATES if p is not None and p.is_dir()), _CANDIDATES[1])
 

@@ -1,0 +1,11 @@
+Component,Training (s),Batch inference (ms per 1000 players),Single-player latency (ms),Model size (MB),Parameters / nodes
+Random Forest,7.1 ± 0.4,11.25,33.2,25.9,"323,352"
+XGBoost (GPU),2.1 ± 0.1,3.58,2.9,1.7,"41,496"
+Neural net (GPU),6.8 ± 1.4,0.26,0.8,0.1,"23,618"
+Stacked RF+XGB+ANN,69.0 ± 0.2,11.56,43.8,27.8,"388,470"
+"EGBAD scorer (GPU, inference only)",-,0.36,-,-,"21,252"
+Per-segment conformal triage (CPU),-,0.07,-,-,0
+CTGAN fit and sampling (GPU) [5-seed log],164 ± 19,-,-,-,-
+EGBAD training (GPU) [5-seed log],29 ± 5,-,-,-,-
+Stack training inside the full pipeline (GPU+CPU) [5-seed log],65 ± 9,-,-,-,-
+Stack training without CTGAN/EGBAD [5-seed log],46 ± 7,-,-,-,-

@@ -1,0 +1,17 @@
+Grouping,Split,Method,Review (%),Worst segment false bans (%),Missed bots (%)
+Total playtime,Random,Fixed band (Vinay & Sankaran),0.8,2.48,27.3
+Total playtime,Random,Class-conditional CP (Singh et al.),7.3,1.17,20.8
+Total playtime,Random,Per-segment quantile (no correction),9.0,0.52,21.0
+Total playtime,Random,Per-segment CP (ours),10.1,0.44,20.8
+Total playtime,By account,Fixed band (Vinay & Sankaran),1.0,2.43,27.6
+Total playtime,By account,Class-conditional CP (Singh et al.),8.3,1.33,20.7
+Total playtime,By account,Per-segment quantile (no correction),10.5,0.57,20.7
+Total playtime,By account,Per-segment CP (ours),11.8,0.41,20.7
+Maximum level,Random,Fixed band (Vinay & Sankaran),0.8,1.24,27.3
+Maximum level,Random,Class-conditional CP (Singh et al.),7.3,0.64,20.8
+Maximum level,Random,Per-segment quantile (no correction),7.1,0.51,21.0
+Maximum level,Random,Per-segment CP (ours),8.2,0.39,20.8
+Maximum level,By account,Fixed band (Vinay & Sankaran),1.0,1.32,27.6
+Maximum level,By account,Class-conditional CP (Singh et al.),8.3,0.83,20.7
+Maximum level,By account,Per-segment quantile (no correction),8.4,0.58,20.7
+Maximum level,By account,Per-segment CP (ours),9.4,0.51,20.7

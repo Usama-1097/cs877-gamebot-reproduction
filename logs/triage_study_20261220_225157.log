@@ -1,0 +1,23 @@
+2026-12-20 22:51:57 | Run started 2026-12-20 22:51:57 | log triage_study_20261220_225157.log | config=full
+2026-12-20 22:51:58 | split=random seed=0 grouping=playtime: 4 segments, edges [34951.0, 150955.5, 571690.8]
+2026-12-20 22:51:58 | split=random seed=0 grouping=level: 4 segments, edges [22.0, 36.0, 50.0]
+2026-12-20 22:51:58 | split=random seed=1 grouping=playtime: 4 segments, edges [34876.2, 138787.0, 556201.2]
+2026-12-20 22:51:58 | split=random seed=1 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:51:58 | split=random seed=2 grouping=playtime: 4 segments, edges [37867.2, 145694.0, 548882.2]
+2026-12-20 22:51:58 | split=random seed=2 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:51:58 | split=random seed=3 grouping=playtime: 4 segments, edges [37334.8, 145726.0, 580781.2]
+2026-12-20 22:51:59 | split=random seed=3 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:51:59 | split=random seed=4 grouping=playtime: 4 segments, edges [34028.2, 136758.0, 568935.8]
+2026-12-20 22:51:59 | split=random seed=4 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:51:59 | split=grouped seed=0 grouping=playtime: 4 segments, edges [37946.0, 154798.0, 578271.0]
+2026-12-20 22:51:59 | split=grouped seed=0 grouping=level: 4 segments, edges [24.0, 37.0, 50.0]
+2026-12-20 22:51:59 | split=grouped seed=1 grouping=playtime: 4 segments, edges [37682.2, 146683.5, 571561.8]
+2026-12-20 22:51:59 | split=grouped seed=1 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:51:59 | split=grouped seed=2 grouping=playtime: 4 segments, edges [37776.2, 152615.0, 588607.2]
+2026-12-20 22:51:59 | split=grouped seed=2 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:52:00 | split=grouped seed=3 grouping=playtime: 4 segments, edges [36523.8, 138723.0, 559935.2]
+2026-12-20 22:52:00 | split=grouped seed=3 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:52:00 | split=grouped seed=4 grouping=playtime: 4 segments, edges [36797.0, 148363.0, 569452.5]
+2026-12-20 22:52:00 | split=grouped seed=4 grouping=level: 4 segments, edges [23.0, 36.0, 50.0]
+2026-12-20 22:52:00 | wrote 1500 run rows and 4880 segment rows
+2026-12-20 22:52:00 | Run finished 2026-12-20 22:52:00

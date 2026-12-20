@@ -1,0 +1,6 @@
+Method,Review (%),False bans Q1 (%),False bans Q2 (%),False bans Q3 (%),False bans Q4 (%),Worst segment (%),All humans (%),Missed bots (%)
+Fixed band (Vinay & Sankaran),0.82 ± 0.19,0.09,0.17,1.46,2.48,2.48,0.96,27.3
+Class-conditional CP (Singh et al.),7.35 ± 2.44,0.03,0.05,0.63,1.17,1.17,0.43,20.8
+Conformal risk control (Angelopoulos et al.),7.35 ± 2.44,0.03,0.05,0.63,1.17,1.17,0.43,20.8
+Per-segment quantile (no correction),8.97 ± 2.59,0.49,0.45,0.46,0.52,0.52,0.48,21.0
+Per-segment CP (ours),10.07 ± 2.60,0.44,0.29,0.38,0.41,0.44,0.38,20.8
